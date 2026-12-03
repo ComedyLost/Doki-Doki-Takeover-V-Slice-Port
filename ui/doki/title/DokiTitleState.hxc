@@ -72,6 +72,11 @@ class DokiTitleState extends MusicBeatState
     {
       case 'IMAGE':
         results.concat([
+          NewPaths.image('ui/doki/general/scrolling-bg'),
+          NewPaths.image('gameplay/stages/credits/poc-background'),
+          NewPaths.image('gameplay/stages/credits/scanlines'),
+          NewPaths.image('gameplay/stages/credits/gradent'),
+      
           NewPaths.image('ui/doki/title/logo-bumpin-plus'),
           NewPaths.image('ui/doki/title/gf-dance-title'),
 
@@ -89,6 +94,8 @@ class DokiTitleState extends MusicBeatState
           NewPaths.image('ui/doki/title/title-enter')
           #end  
         ]);
+        var huehArray:Array<String> = ['TBDHueh', 'NatHueh', 'SayoHueh', 'YuriHueh', 'MoniHueh', 'ProtagHueh'];
+        results.concat([for (i in huehArray) NewPaths.image('ui/doki/title/hueh-popup/$i')]);
 
       case 'XML':
         results.concat([
@@ -164,16 +171,20 @@ class DokiTitleState extends MusicBeatState
   function startIntro()
   {
     danceLeft = false;
-    FunkinSound.playMusic('ui/doki/title/freaky-menu/freaky-menu', {
-      startingVolume: 0.0,
+    var shouldFadeIn:Bool = (FlxG.sound.music == null);
+    // Load music. Includes logic to handle BPM changes.
+    FunkinSound.playMusicTrack(NewPaths.music('ui/doki/title/freaky-menu'), {
+      volume: 0.0,
       overrideExisting: true,
-      restartTrack: false,
+      forceRestart: false,
       // Continue playing this music between states, until a different music track gets played.
-      persist: true
+      persist: true,
+      stream: true
     });
+    // Fade from 0.0 to 1 over 4 seconds
+    if (shouldFadeIn) FlxG.sound.music.fadeIn(4.0, 0.0, 1.0);
     if (DokiPreferences.menus != 'all') FlxG.sound.music._label = Paths.music('ui/main-menu/freaky-menu/freaky-menu');
     // Fade from 0.0 to 1 over 4 seconds
-    FlxG.sound.music.fadeIn(4.0, 0.0, 1.0);
 
     backdrop = new FunkinBackdrop(Paths.image('ui/doki/general/scrolling-bg'));
     backdrop.velocity.set(-10, 0);

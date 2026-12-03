@@ -3,6 +3,7 @@ import funkin.ui.transition.Transition;
 import funkin.ui.transition.TransitionType;
 import funkin.ui.transition.FadeType;
 import funkin.util.plugins.SidePanelPlugin;
+import funkin.ui.quickpanel.QuickPanelState;
 
 class DokiAttractState extends AttractState
 {
@@ -22,9 +23,9 @@ class DokiAttractState extends AttractState
   {
     super.create();
     FlxG.signals.postStateSwitch.addOnce(() -> {
-      SidePanelPlugin.instance.panelState.panel.lock = true;
-      SidePanelPlugin.instance.panelState.visible = false;
-      SidePanelPlugin.instance.panelState.active = false;
+      QuickPanelState.instance.allowOpen = true;
+      SidePanelPlugin.requestedPullTab = false;
+      SidePanelPlugin.instance.syncPanel();
     });
   }
 

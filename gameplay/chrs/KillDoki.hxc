@@ -10,7 +10,7 @@ class KillDoki extends Module
 {
   var DIRECTORY_NAME(get, never):String;
 
-  final POLYMOD_META = PolymodHandler.modFileSystem.getMetadataByModId('doki-doki-takeover-plus');
+  final POLYMOD_META = PolymodHandler.getMetadataByModId('doki-doki-takeover-plus');
 
   function get_DIRECTORY_NAME():String
   {

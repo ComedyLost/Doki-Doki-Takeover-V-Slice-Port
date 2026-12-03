@@ -5,7 +5,7 @@
   "assetPath": "gameplay/characters/protag/costumes/default",
   "flipX": false,
   "singTime": 6,
-  "offsets": [60, 20],
+  "offsets": [0, 0],
   "cameraOffsets": [-10, 20],
   "death": {
     "cameraOffsets": [-40, -20],
@@ -34,18 +34,18 @@
     },
     {
       "name": "firstDeath",
-      "assetPath": "gameplay/characters/protag/costumes/default",
+      "assetPath": "gameplay/characters/protag/costumes/default-death",
       "prefix": "First Death"
     },
     {
       "name": "deathLoop",
-      "assetPath": "gameplay/characters/protag/costumes/default",
+      "assetPath": "gameplay/characters/protag/costumes/default-death",
       "prefix": "Death Loop",
       "looped": true
     },
     {
       "name": "deathConfirm",
-      "assetPath": "gameplay/characters/protag/costumes/default",
+      "assetPath": "gameplay/characters/protag/costumes/default-death",
       "prefix": "Death Confirm"
     }
   ],

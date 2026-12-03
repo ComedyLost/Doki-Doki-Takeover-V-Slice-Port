@@ -27,7 +27,7 @@ class DokiFreeplayFixes extends Module
   public function new()
   {
     super('DokiFreeplayFixes');
-    DIRECTORY_NAME = PolymodHandler.modFileSystem.getMetadataByModId('doki-doki-takeover-plus').modPath;
+    DIRECTORY_NAME = PolymodHandler.getMetadataByModId('doki-doki-takeover-plus').modPath;
   }
 
   var DokiKillHandler:ModuleHandler = ModuleHandler.getModule("KillDoki");
